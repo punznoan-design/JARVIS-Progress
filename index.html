@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>JARVIS · Centre de développement</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111a2a;--line:#223149;--muted:#91a1b8;--blue:#69baff;--cyan:#69e0ed;--green:#47d7a0;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#19385b 0,transparent 55%),var(--bg);color:#f3f7ff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(760px,100%);margin:auto;padding:28px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9fbff,#5ebeff 35%,#2754a0 68%,#101a32);box-shadow:0 0 30px #4baaff66}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--cyan);font-weight:700}.brand h1{font-size:18px;margin:2px 0 0;letter-spacing:1px}.live{font-size:12px;color:var(--green);display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 10px var(--green)}
+.hero,.card{background:linear-gradient(145deg,#142238,#0e1726);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 18px 55px #0003}.hero{margin-bottom:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.percent{font-size:54px;font-weight:750;letter-spacing:-3px;margin:12px 0 4px}.progress{height:12px;background:#25344a;border-radius:20px;overflow:hidden;margin:16px 0 10px}.bar{height:100%;width:0;background:linear-gradient(90deg,#398ce9,var(--cyan));border-radius:20px;transition:width .5s ease;box-shadow:0 0 18px #53bfff88}.status{display:inline-flex;padding:7px 11px;border-radius:30px;background:#173b39;color:var(--green);font-size:12px;font-weight:650}.section-title{font-size:14px;letter-spacing:.5px;margin:22px 2px 12px;color:#dce9fa}.card{padding:17px;margin-bottom:10px}.phase{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px}.num{width:30px;height:30px;border-radius:10px;background:#1a2c43;color:var(--blue);display:grid;place-items:center;font-size:12px;font-weight:700}.phase-name{font-size:14px;font-weight:620}.phase-detail{font-size:11px;color:var(--muted);margin-top:4px}.pct{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.mini{height:4px;background:#26364b;border-radius:9px;margin:12px 0 0 40px;overflow:hidden}.mini span{display:block;height:100%;background:var(--blue)}.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.info{background:#0d1726;border:1px solid var(--line);border-radius:15px;padding:15px}.info strong{display:block;font-size:14px;margin-top:7px}.info small{color:var(--muted)}.footer{text-align:center;color:#6f819b;font-size:11px;margin-top:24px}.error{color:var(--amber);font-size:12px}
+@media(max-width:430px){main{padding:20px 14px 36px}.hero{padding:18px}.percent{font-size:48px}.info-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="orb"></div><div><div class="eyebrow">PERSONAL INTELLIGENCE SYSTEM</div><h1>J.A.R.V.I.S. DEVELOPMENT</h1></div></div><div class="live"><span class="dot"></span> EN DIRECT</div></header>
+<section class="hero">
+ <div class="row"><span class="muted">Avancement global</span><span class="status" id="state">Initialisation</span></div>
+ <div class="percent" id="total">0%</div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="row"><span class="muted" id="summary">Chargement du suivi…</span><span class="muted" id="updated">--</span></div>
+</section>
+<div class="section-title">ÉTAT DU PROJET</div>
+<div class="info-grid">
+ <div class="info"><small>Phase actuelle</small><strong id="current">Chargement…</strong></div>
+ <div class="info"><small>Compilation Android</small><strong id="build">Inconnue</strong></div>
+ <div class="info"><small>Fonctionnalités validées</small><strong id="done">0 / 0</strong></div>
+ <div class="info"><small>APK final</small><strong id="apk">Pas encore prêt</strong></div>
+</div>
+<div class="section-title">FEUILLE DE ROUTE</div><div id="phases"></div>
+<div class="footer">Mise à jour automatique toutes les 30 secondes · Source : dépôt JARVIS-Progress</div>
+<div class="footer" id="notice"></div>
+</main>
+<script>
+const DATA='progress.json';
+function el(id){return document.getElementById(id)}
+async function refresh(){
+ try{
+  const res=await fetch(DATA+'?t='+Date.now(),{cache:'no-store'});
+  if(!res.ok)throw new Error('HTTP '+res.status);
+  const d=await res.json();
+  el('total').textContent=(d.overall_percent??0)+'%';
+  el('bar').style.width=Math.max(0,Math.min(100,d.overall_percent??0))+'%';
+  el('state').textContent=d.status_label||'En développement';
+  el('summary').textContent=d.summary||'Avancement du projet';
+  el('updated').textContent=d.updated_at?'Mis à jour '+new Date(d.updated_at).toLocaleString('fr-FR'):'';
+  el('current').textContent=d.current_phase||'À définir';
+  el('build').textContent=d.build_status||'Non lancée';
+  el('done').textContent=(d.completed_features??0)+' / '+(d.total_features??0);
+  el('apk').textContent=d.apk_status||'Pas encore prêt';
+  const root=el('phases');root.replaceChildren();
+  (d.phases||[]).forEach((p,i)=>{
+   const card=document.createElement('section');card.className='card';
+   const row=document.createElement('div');row.className='phase';
+   const num=document.createElement('div');num.className='num';num.textContent=String(i+1).padStart(2,'0');
+   const info=document.createElement('div');const name=document.createElement('div');name.className='phase-name';name.textContent=p.name;
+   const detail=document.createElement('div');detail.className='phase-detail';detail.textContent=p.detail||'';
+   info.append(name,detail);const pct=document.createElement('div');pct.className='pct';pct.textContent=(p.percent||0)+'%';
+   row.append(num,info,pct);card.append(row);
+   const mini=document.createElement('div');mini.className='mini';const fill=document.createElement('span');fill.style.width=Math.max(0,Math.min(100,p.percent||0))+'%';mini.append(fill);card.append(mini);root.append(card);
+  });
+  el('notice').textContent=d.note||'';
+ }catch(e){el('notice').textContent='Impossible de récupérer la dernière mise à jour. Nouvelle tentative automatique.'}
+}
+refresh();setInterval(refresh,30000);
+</script></body></html>
