@@ -1,0 +1,65 @@
+{
+  "project": "J.A.R.V.I.S. Android",
+  "overall_percent": 5,
+  "status_label": "Fondations",
+  "summary": "Le dépôt et le squelette Android sont initialisés. Les fonctionnalités de la V1 restent à développer et à vérifier.",
+  "current_phase": "Fondations Android",
+  "build_status": "Compilation précédente réussie sur un commit de develop ; dernier état à revalider",
+  "completed_features": 1,
+  "total_features": 10,
+  "apk_status": "APK de développement à vérifier ; APK final non disponible",
+  "updated_at": "2026-12-07T13:38:46.127Z",
+  "note": "Les pourcentages reflètent les jalons vérifiés, pas le temps de travail écoulé.",
+  "phases": [
+    {
+      "name": "Architecture et fondations",
+      "percent": 100,
+      "detail": "Dépôt privé, structure Kotlin/Compose et workflow de compilation ajoutés."
+    },
+    {
+      "name": "Interface complète",
+      "percent": 0,
+      "detail": "Écrans, navigation et design final"
+    },
+    {
+      "name": "Conversation vocale et écrite",
+      "percent": 0,
+      "detail": "Chat, reconnaissance vocale et synthèse vocale"
+    },
+    {
+      "name": "Cerveau IA local et Gemini",
+      "percent": 0,
+      "detail": "Moteur local et cloud gratuit sous quotas"
+    },
+    {
+      "name": "Mémoire personnelle",
+      "percent": 0,
+      "detail": "Historique et mémoire locale"
+    },
+    {
+      "name": "Moteur autonome et outils",
+      "percent": 0,
+      "detail": "Planification, registre de compétences et exécution"
+    },
+    {
+      "name": "Sécurité et permissions",
+      "percent": 0,
+      "detail": "Validation des actions sensibles et journal"
+    },
+    {
+      "name": "Intégrations Android",
+      "percent": 0,
+      "detail": "Alarmes, applications, notifications et fonctions autorisées"
+    },
+    {
+      "name": "Délégation et extensions",
+      "percent": 0,
+      "detail": "Connecteurs externes et délégation OpenAI selon accès disponible"
+    },
+    {
+      "name": "Tests, corrections et compilation finale",
+      "percent": 0,
+      "detail": "Tests, APK final et vérification sur appareil"
+    }
+  ]
+}
